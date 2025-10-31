@@ -7,7 +7,7 @@ import FooterSection from "./FooterSection";
 
 const Landing = () => {
   return (
-    <div>
+    <div className="bg-background">
       <HeroSection />
       <FeaturesSection />
       <DiscoverSection />

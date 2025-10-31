@@ -29,14 +29,17 @@ const FeaturesSection = () => {
       whileInView="visible"
       viewport={{ once: true }}
       variants={containerVariants}
-      className="py-24 px-6 sm:px-8 lg:px-12 xl:px-16 bg-white"
+      className="py-24 px-6 sm:px-8 lg:px-12 xl:px-16"
     >
       <div className="max-w-4xl xl:max-w-6xl mx-auto">
         <motion.h2
           variants={itemVariants}
-          className="text-3xl font-bold text-center mb-12 w-full sm:w-2/3 mx-auto"
+          className="text-3xl font-bold text-center mb-12 w-full sm:w-2/3 mx-auto font-mono capitalize"
         >
-          Quickly find the home you want using our effective search filters!
+          Find your cozy corner — use simple, friendly filters to explore homes
+          you'll love.
+          {/* Key Features to Simplify Your Rental Experience, All in One Place at CozyCorner
+           Quickly find the home you want using our effective search filters! */}
         </motion.h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 xl:gap-16">
           {[0, 1, 2].map((index) => (

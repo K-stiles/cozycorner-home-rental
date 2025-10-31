@@ -4,7 +4,6 @@ import React, { useEffect } from "react";
 import { Amplify } from "aws-amplify";
 import {
   Authenticator,
-  Heading,
   Radio,
   RadioGroupField,
   useAuthenticator,
@@ -12,6 +11,7 @@ import {
 } from "@aws-amplify/ui-react";
 import "@aws-amplify/ui-react/styles.css";
 import { useRouter, usePathname } from "next/navigation";
+import Image from "next/image";
 
 // https://docs.amplify.aws/gen1/javascript/tools/libraries/configure-categories/
 Amplify.configure({
@@ -28,14 +28,15 @@ const components = {
   Header() {
     return (
       <View className="mt-4 mb-7">
-        <Heading level={3} className="text-2xl font-bold">
-          RENT
-          <span className="text-secondary-500 font-light hover:text-primary">
-            IFUL
-          </span>
-        </Heading>
-        <p className="text-muted-foreground mt-2">
-          <span className="font-bold">Welcome!</span> Please sign in to continue
+         <Image
+          src="/cozycorner-primary.svg"
+          alt="Cozy Corner Logo"
+          width={24}
+          height={24}
+          className="w-full h-14 "
+        />
+        <p className="text-muted-foreground mt-2 text-left md:text-center ">
+          Welcome! Your cozy corner awaits.
         </p>
       </View>
     );
@@ -49,7 +50,7 @@ const components = {
             Don&apos;t have an account?{" "}
             <button
               onClick={toSignUp}
-              className="text-primary hover:underline bg-transparent border-none p-0"
+              className="text-primary hover:underline bg-transparent border-none p-0 cursor-pointer"
             >
               Sign up here
             </button>
@@ -87,7 +88,7 @@ const components = {
             Already have an account?{" "}
             <button
               onClick={toSignIn}
-              className="text-primary hover:underline bg-transparent border-none p-0"
+              className="text-primary hover:underline bg-transparent border-none p-0 cursor-pointer"
             >
               Sign in
             </button>
