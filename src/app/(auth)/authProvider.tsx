@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { ReactNode, useEffect } from "react";
 import { Amplify } from "aws-amplify";
 import {
   Authenticator,
@@ -28,7 +28,7 @@ const components = {
   Header() {
     return (
       <View className="mt-4 mb-7">
-         <Image
+        <Image
           src="/cozycorner-primary.svg"
           alt="Cozy Corner Logo"
           width={24}
@@ -162,7 +162,8 @@ const Auth = ({ children }: { children: React.ReactNode }) => {
   }
 
   return (
-    <div className="h-full">
+    // <div className="h-full">
+      <AuthBackground >
       <Authenticator
         initialState={pathname.includes("signup") ? "signUp" : "signIn"}
         components={components}
@@ -170,8 +171,42 @@ const Auth = ({ children }: { children: React.ReactNode }) => {
       >
         {() => <>{children}</>}
       </Authenticator>
-    </div>
+      </AuthBackground>
+    // </div>
   );
 };
 
 export default Auth;
+
+const AuthBackground = ({children}: {children: ReactNode}) => {
+  return (
+    <div className="min-h-screen h-full w-full relative">
+      {/* Aurora Dream Diagonal Flow */}
+      {/* <div
+        className="absolute inset-0 z-0"
+        style={{
+          background: `
+            radial-gradient(ellipse 80% 60% at 5% 40%, rgba(175, 109, 255, 0.48), transparent 67%),
+            radial-gradient(ellipse 70% 60% at 45% 45%, rgba(255, 100, 180, 0.41), transparent 67%),
+            radial-gradient(ellipse 62% 52% at 83% 76%, rgba(255, 235, 170, 0.44), transparent 63%),
+            radial-gradient(ellipse 60% 48% at 75% 20%, rgba(120, 190, 255, 0.36), transparent 66%),
+            linear-gradient(45deg, #f7eaff 0%, #fde2ea 100%)
+          `,
+        }}
+      /> */}
+  <div
+    className="absolute inset-0 z-0"
+    style={{
+      backgroundImage: `
+        radial-gradient(125% 125% at 50% 90%, #ffffff 40%, #c96442 100%)
+      `,
+      backgroundSize: "100% 100%",
+    }}
+  />
+      {/* Content container with proper z-index */}
+      <div className="relative z-10 min-h-screen flex items-center justify-center p-4">
+        {children}
+      </div>
+    </div>
+  );
+};

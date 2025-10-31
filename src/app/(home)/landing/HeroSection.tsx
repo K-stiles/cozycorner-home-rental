@@ -92,11 +92,11 @@ const HeroSection = () => {
                   minLength: { value: 2, message: "Location must be at least 2 characters" }
                 })}
                 placeholder="Search by city, neighborhood or address"
-                className=" bg-white h-16"
+                className=" bg-background h-16  rounded-r-none pl-8 border-r-0 !text-lg"
               />
               <Button
                 type="submit"
-                className="h-16 w-1/5"
+                className="h-16 w-1/5 rounded-l-none"
               >
                 Search
               </Button>

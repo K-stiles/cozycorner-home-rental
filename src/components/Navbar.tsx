@@ -19,6 +19,8 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { SidebarTrigger } from "./ui/sidebar";
 import { cn } from "@/lib/utils";
+import { ThemeSwitcher } from "./kibo-ui/theme-switcher";
+import { useTheme } from "next-themes";
 
 const navLinks = [
   {
@@ -36,10 +38,23 @@ const navLinks = [
 ];
 
 const Navbar = () => {
+  // const [theme, setTheme] = useState<"light" | "dark" | "system">("light");
   const [hasBg, setHasBg] = useState(false);
   const { data: authUser } = useGetAuthUserQuery();
   const router = useRouter();
   const pathname = usePathname();
+
+  const { theme, setTheme } = useTheme()
+
+  // Derive a typed theme value and a typed change handler so values match ThemeSwitcher props
+  const typedTheme: "light" | "dark" | "system" | undefined =
+    theme === "light" || theme === "dark" || theme === "system"
+      ? theme
+      : undefined;
+
+  const handleThemeChange = (t: "light" | "dark" | "system") => {
+    setTheme(t);
+  };
 
   const isDashboardPage =
     pathname.includes("/managers") || pathname.includes("/tenants");
@@ -148,6 +163,7 @@ const Navbar = () => {
         )}
 
         <div className="flex items-center gap-2">
+          <ThemeSwitcher defaultValue="system" onChange={handleThemeChange} value={typedTheme} />
           {authUser ? (
             <>
               {/* <div className="relative hidden md:block">
@@ -220,6 +236,7 @@ const Navbar = () => {
               </Link>
             </>
           )}
+
         </div>
       </div>
     </div>
