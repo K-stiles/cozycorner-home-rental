@@ -52,10 +52,10 @@ const PropertyLocation = ({ propertyId }: PropertyDetailsProps) => {
         Map and Location
       </h3>
       <div className="flex justify-between items-center text-sm text-primary0 mt-2">
-        <div className="flex items-center text-gray-500">
-          <MapPin className="w-4 h-4 mr-1 text-gray-700" />
+        <div className="flex items-center">
+          <MapPin className="w-4 h-4 mr-1 " />
           Property Address:
-          <span className="ml-2 font-semibold text-gray-700">
+          <span className="ml-2 font-semibold ">
             {property.location?.address || "Address not available"}
           </span>
         </div>

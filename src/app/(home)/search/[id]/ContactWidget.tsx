@@ -17,11 +17,11 @@ const ContactWidget = ({ onOpenModal }: ContactWidgetProps) => {
   };
 
   return (
-    <div className="bg-white border border-primary rounded-2xl p-7 h-fit min-w-[300px]">
+    <div className="bg-white dark:bg-secondary-foreground border border-primary/50 dark:border-none rounded-2xl p-7 h-fit min-w-[300px]">
       {/* Contact Property */}
-      <div className="flex items-center gap-5 mb-4 border border-primary p-4 rounded-xl">
+      <div className="flex items-center gap-5 mb-4 p-4 rounded-xl">
         <div className="flex items-center p-4 bg-primary rounded-full">
-          <Phone className="text-primary" size={15} />
+          <Phone className="text-white" size={15} />
         </div>
         <div>
           <p>Contact This Property</p>
@@ -39,8 +39,8 @@ const ContactWidget = ({ onOpenModal }: ContactWidgetProps) => {
 
       <hr className="my-4" />
       <div className="text-sm">
-        <div className="text-primary mb-1">Language: English, Bahasa.</div>
-        <div className="text-primary">
+        <div className="text-primary mb-1">Language: <span className="text-white dark:text-gray-300">English, Bahasa.</span></div>
+        <div className="text-white dark:text-gray-300">
           Open by appointment on Monday - Sunday
         </div>
       </div>

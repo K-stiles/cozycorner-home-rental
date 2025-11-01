@@ -102,11 +102,7 @@ const FiltersBar = () => {
       <div className="flex justify-between items-center gap-4 p-2">
         {/* All Filters */}
         <Button
-          variant="outline"
-          className={cn(
-            "gap-2 rounded-xl border-primary hover:bg-primary0 hover:text-primary",
-            isFiltersFullOpen && "bg-primary text-primary"
-          )}
+          variant={isFiltersFullOpen ?"outline":"default"}
           onClick={() => dispatch(toggleFiltersFullOpen())}
         >
           <Filter className="w-4 h-4" />
@@ -119,13 +115,12 @@ const FiltersBar = () => {
             placeholder="Search location"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            className="w-40 rounded-l-xl rounded-r-none border-primary border-r-0"
+            className="w-40  border-primary border-r-0 rounded-r-none"
           />
           <Button
             onClick={handleLocationSearch}
-            className={`rounded-r-xl rounded-l-none border-l-none border-primary shadow-none
-              border hover:bg-primary hover:text-primary`}
-          >
+            className="rounded-l-none"
+            >
             <Search className="w-4 h-4" />
           </Button>
         </div>
@@ -139,7 +134,7 @@ const FiltersBar = () => {
               handleFilterChange("priceRange", value, true)
             }
           >
-            <SelectTrigger className="w-22 rounded-xl border-primary">
+            <SelectTrigger className="w-22 xl:w-full cursor-pointer border-primary">
               <SelectValue>
                 {formatPriceValue(filters.priceRange[0], true)}
               </SelectValue>
@@ -161,7 +156,7 @@ const FiltersBar = () => {
               handleFilterChange("priceRange", value, false)
             }
           >
-            <SelectTrigger className="w-22 rounded-xl border-primary">
+            <SelectTrigger className="w-22 xl:w-full cursor-pointer border-primary">
               <SelectValue>
                 {formatPriceValue(filters.priceRange[1], false)}
               </SelectValue>
@@ -184,7 +179,7 @@ const FiltersBar = () => {
             value={filters.beds}
             onValueChange={(value) => handleFilterChange("beds", value, null)}
           >
-            <SelectTrigger className="w-26 rounded-xl border-primary">
+            <SelectTrigger className="w-22 xl:w-full cursor-pointer border-primary">
               <SelectValue placeholder="Beds" />
             </SelectTrigger>
             <SelectContent className="bg-white">
@@ -201,7 +196,7 @@ const FiltersBar = () => {
             value={filters.baths}
             onValueChange={(value) => handleFilterChange("baths", value, null)}
           >
-            <SelectTrigger className="w-26 rounded-xl border-primary">
+            <SelectTrigger className="w-22 xl:w-full cursor-pointer border-primary">
               <SelectValue placeholder="Baths" />
             </SelectTrigger>
             <SelectContent className="bg-white">
@@ -220,7 +215,7 @@ const FiltersBar = () => {
             handleFilterChange("propertyType", value, null)
           }
         >
-          <SelectTrigger className="w-32 rounded-xl border-primary">
+          <SelectTrigger className="w-22 xl:w-full cursor-pointer border-primary">
             <SelectValue placeholder="Home Type" />
           </SelectTrigger>
           <SelectContent className="bg-white">
@@ -239,24 +234,18 @@ const FiltersBar = () => {
 
       {/* View Mode */}
       <div className="flex justify-between items-center gap-4 p-2">
-        <div className="flex border rounded-xl">
+        <div className="flex border rounded-md">
           <Button
-            variant="ghost"
-            className={cn(
-              "px-3 py-1 rounded-none rounded-l-xl hover:bg-primary hover:text-primary",
-              viewMode === "list" ? "bg-primary text-primary" : ""
-            )}
+              variant={viewMode === "list" ? "default": "ghost"}
             onClick={() => dispatch(setViewMode("list"))}
+            className="rounded-md"
           >
             <List className="w-5 h-5" />
           </Button>
           <Button
-            variant="ghost"
-            className={cn(
-              "px-3 py-1 rounded-none rounded-r-xl hover:bg-primary hover:text-primary",
-              viewMode === "grid" ? "bg-primary text-primary" : ""
-            )}
+            variant={viewMode === "grid" ? "default": "ghost"}
             onClick={() => dispatch(setViewMode("grid"))}
+            className="rounded-md"
           >
             <Grid className="w-5 h-5" />
           </Button>

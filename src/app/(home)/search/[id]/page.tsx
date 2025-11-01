@@ -17,7 +17,7 @@ const SingleListing = () => {
   const { data: authUser } = useGetAuthUserQuery();
 
   return (
-    <div>
+    <div className="bg-background h-full w-full">
       <ImagePreviews
         images={["/singlelisting-2.jpg", "/singlelisting-3.jpg"]}
       />

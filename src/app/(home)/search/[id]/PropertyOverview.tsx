@@ -15,18 +15,18 @@ const PropertyOverview = ({ propertyId }: PropertyOverviewProps) => {
   }
 
   return (
-    <div>
+    <div className="h-fit w-full">
       {/* Header */}
       <div className="mb-4">
-        <div className="text-sm text-gray-500 mb-1">
+        <div className="text-sm  mb-1">
           {property.location?.country} / {property.location?.state} /{" "}
-          <span className="font-semibold text-gray-600">
+          <span className="font-semibold ">
             {property.location?.city}
           </span>
         </div>
         <h1 className="text-3xl font-bold my-5">{property.name}</h1>
         <div className="flex justify-between items-center">
-          <span className="flex items-center text-gray-500">
+          <span className="flex items-center ">
             <MapPin className="w-4 h-4 mr-1 text-gray-700" />
             {property.location?.city}, {property.location?.state},{" "}
             {property.location?.country}
@@ -43,7 +43,7 @@ const PropertyOverview = ({ propertyId }: PropertyOverviewProps) => {
       </div>
 
       {/* Details */}
-      <div className="border border-primary rounded-xl p-6 mb-6">
+      <div className="dark:bg-secondary-foreground dark:border-none border border-primary rounded-xl p-6 mb-6">
         <div className="flex justify-between items-center gap-4 px-5">
           <div>
             <div className="text-sm text-gray-500">Monthly Rent</div>
@@ -74,7 +74,7 @@ const PropertyOverview = ({ propertyId }: PropertyOverviewProps) => {
       {/* Summary */}
       <div className="my-16">
         <h2 className="text-xl font-semibold mb-5">About {property.name}</h2>
-        <p className="text-gray-500 leading-7">
+        <p className=" leading-7">
           {property.description}
           Experience resort style luxury living at Seacrest Homes, where the
           ocean and city are seamlessly intertwined. Our newly built community

@@ -88,7 +88,7 @@ const FiltersFull = () => {
   if (!isFiltersFullOpen) return null;
 
   return (
-    <div className="bg-white rounded-lg px-4 h-full overflow-auto pb-10">
+    <div className="bg-white dark:bg-secondary-foreground py-8 rounded-lg px-4 h-full overflow-auto pb-10">
       <div className="flex flex-col space-y-6">
         {/* Location */}
         <div>
@@ -103,11 +103,12 @@ const FiltersFull = () => {
                   location: e.target.value,
                 }))
               }
-              className="rounded-l-xl rounded-r-none border-r-0"
+              className="border-r-0 rounded-r-none"
             />
             <Button
               onClick={handleLocationSearch}
-              className="rounded-r-xl rounded-l-none border-l-none border-black shadow-none border hover:bg-primary hover:text-primary"
+              className="rounded-l-none "
+              // className="rounded-l-none border-l-none border-black shadow-none border hover:bg-primary hover:text-primary"
             >
               <Search className="w-4 h-4" />
             </Button>
@@ -122,9 +123,9 @@ const FiltersFull = () => {
               <div
                 key={type}
                 className={cn(
-                  "flex flex-col items-center justify-center p-4 border rounded-xl cursor-pointer",
+                  "flex flex-col items-center justify-center p-4 border rounded-md cursor-pointer",
                   localFilters.propertyType === type
-                    ? "border-black"
+                    ? "border-primary"
                     : "border-gray-200"
                 )}
                 onClick={() =>
@@ -175,7 +176,7 @@ const FiltersFull = () => {
                 setLocalFilters((prev) => ({ ...prev, beds: value }))
               }
             >
-              <SelectTrigger className="w-full rounded-xl">
+              <SelectTrigger className="w-full rounded-md">
                 <SelectValue placeholder="Beds" />
               </SelectTrigger>
               <SelectContent>
@@ -195,7 +196,7 @@ const FiltersFull = () => {
                 setLocalFilters((prev) => ({ ...prev, baths: value }))
               }
             >
-              <SelectTrigger className="w-full rounded-xl">
+              <SelectTrigger className="w-full rounded-md">
                 <SelectValue placeholder="Baths" />
               </SelectTrigger>
               <SelectContent>
@@ -273,7 +274,7 @@ const FiltersFull = () => {
                 availableFrom: e.target.value ? e.target.value : "any",
               }))
             }
-            className="rounded-xl"
+            className="rounded-md"
           />
         </div>
 
@@ -281,14 +282,14 @@ const FiltersFull = () => {
         <div className="flex gap-4 mt-6">
           <Button
             onClick={handleSubmit}
-            className="flex-1 bg-primary text-white rounded-xl"
+            className="flex-1 bg-primary text-white rounded-md"
           >
             APPLY
           </Button>
           <Button
             onClick={handleReset}
             variant="outline"
-            className="flex-1 rounded-xl"
+            className="flex-1 rounded-md"
           >
             Reset Filters
           </Button>

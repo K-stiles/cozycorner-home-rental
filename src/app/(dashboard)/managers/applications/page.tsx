@@ -3,7 +3,9 @@
 import ApplicationCard from "@/components/ApplicationCard";
 import Header from "@/components/Header";
 import Loading from "@/components/Loading";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { cn } from "@/lib/utils";
 import {
   useGetApplicationsQuery,
   useGetAuthUserQuery,
@@ -37,7 +39,12 @@ const Applications = () => {
   };
 
   if (isLoading) return <Loading />;
-  if (isError || !applications) return <div className="p-8 text-red-500 text-lg font-semibold">Error fetching applications</div>;
+  if (isError || !applications)
+    return (
+      <div className="p-8 text-red-500 text-lg font-semibold">
+        Error fetching applications
+      </div>
+    );
 
   const filteredApplications = applications?.filter((application) => {
     if (activeTab === "all") return true;
@@ -118,21 +125,20 @@ const Applications = () => {
                     <div className="flex gap-2">
                       <Link
                         href={`/managers/properties/${application.property.id}`}
-                        className={`bg-white border border-gray-300 text-gray-700 py-2 px-4
-                          rounded-md flex items-center justify-center hover:bg-primary hover:text-primary`}
+                        className={cn(
+                          buttonVariants({ variant: "outline" }),
+                          "h-14"
+                        )}
                         scroll={false}
                       >
                         <Hospital className="w-5 h-5 mr-2" />
                         Property Details
                       </Link>
                       {application.status === "Approved" && (
-                        <button
-                          className={`bg-white border border-gray-300 text-gray-700 py-2 px-4
-                          rounded-md flex items-center justify-center hover:bg-primary hover:text-primary`}
-                        >
+                        <Button className="h-14" variant="secondary">
                           <Download className="w-5 h-5 mr-2" />
                           Download Agreement
-                        </button>
+                        </Button>
                       )}
                       {application.status === "Pending" && (
                         <>

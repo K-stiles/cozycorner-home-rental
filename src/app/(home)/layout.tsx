@@ -32,10 +32,10 @@ const HomeLayout = ({ children }: { children: React.ReactNode }) => {
   </div>;
 
   return (
-    <div className="h-full w-full">
+    <div className="min-h-screen h-full w-full">
       <Navbar />
       <main
-        className={`h-full flex w-full flex-col`}
+        className={`min-h-screen flex w-full flex-col`}
         style={{ paddingTop: `${NAVBAR_HEIGHT}px` }}
       >
         {children}

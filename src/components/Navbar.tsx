@@ -171,7 +171,7 @@ const Navbar = () => {
               <DropdownMenu>
                 <DropdownMenuTrigger className="flex items-center gap-2 focus:outline-none cursor-pointer">
                   <>
-                   <Avatar className="h-10 w-10 rounded-lg bg-white text-primary font-bebas">
+                   <Avatar className="h-10 w-10 rounded-lg text-primary font-bebas">
                       <AvatarImage src={authUser.userInfo?.image} />
                       {/* <AvatarFallback className="bg-white text-primary font-bebas"> */}
                       <AvatarFallback className="rounded-lg uppercase">

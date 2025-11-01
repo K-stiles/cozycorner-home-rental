@@ -15,7 +15,7 @@ const CardCompact = ({
   );
 
   return (
-    <div className="bg-white rounded-xl overflow-hidden shadow-lg w-full flex h-40 mb-5">
+    <div className="bg-white dark:bg-secondary-foreground rounded-xl overflow-hidden shadow-lg w-full flex h-40 mb-5">
       <div className="relative w-1/3">
         <Image
           src={imgSrc}
@@ -45,7 +45,7 @@ const CardCompact = ({
               {propertyLink ? (
                 <Link
                   href={propertyLink}
-                  className="hover:underline hover:text-blue-600"
+                  className="hover:underline hover:text-primary"
                   scroll={false}
                 >
                   {property.name}
@@ -67,7 +67,7 @@ const CardCompact = ({
               </button>
             )}
           </div>
-          <p className="text-gray-600 mb-1 text-sm">
+          <p className=" mb-1 text-sm">
             {property?.location?.address}, {property?.location?.city}
           </p>
           <div className="flex text-sm items-center">
@@ -75,13 +75,13 @@ const CardCompact = ({
             <span className="font-semibold">
               {property.averageRating.toFixed(1)}
             </span>
-            <span className="text-gray-600 ml-1">
+            <span className=" ml-1">
               ({property.numberOfReviews})
             </span>
           </div>
         </div>
         <div className="flex justify-between items-center text-sm">
-          <div className="flex gap-2 text-gray-600">
+          <div className="flex gap-2 ">
             <span className="flex items-center">
               <Bed className="w-4 h-4 mr-1" />
               {property.beds}
@@ -98,7 +98,7 @@ const CardCompact = ({
 
           <p className="text-base font-bold">
             ${property.pricePerMonth.toFixed(0)}
-            <span className="text-gray-600 text-xs font-normal"> /mo</span>
+            <span className=" text-xs font-normal"> /mo</span>
           </p>
         </div>
       </div>
