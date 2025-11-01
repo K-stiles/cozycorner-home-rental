@@ -17,7 +17,7 @@ const Properties = () => {
   });
 
   if (isLoading) return <Loading />;
-  if (error) return <div>Error loading manager properties</div>;
+  if (error) return <div className="p-8 text-red-500 text-lg font-semibold">Error loading manager properties</div>;
 
   return (
     <div className="dashboard-container">

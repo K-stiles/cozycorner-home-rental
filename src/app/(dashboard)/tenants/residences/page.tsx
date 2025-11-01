@@ -28,7 +28,7 @@ const Residences = () => {
   });
 
   if (isLoading) return <Loading />;
-  if (error) return <div>Error loading current residences</div>;
+  if (error) return <div className="p-8 text-red-500 text-lg font-semibold">Error loading current residences</div>;
 
   return (
     <div className="dashboard-container">

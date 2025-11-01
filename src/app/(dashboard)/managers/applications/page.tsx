@@ -37,7 +37,7 @@ const Applications = () => {
   };
 
   if (isLoading) return <Loading />;
-  if (isError || !applications) return <div>Error fetching applications</div>;
+  if (isError || !applications) return <div className="p-8 text-red-500 text-lg font-semibold">Error fetching applications</div>;
 
   const filteredApplications = applications?.filter((application) => {
     if (activeTab === "all") return true;

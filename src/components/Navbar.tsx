@@ -156,8 +156,8 @@ const Navbar = () => {
         )} */}
         {!isDashboardPage && (
           <div className="flex items-center gap-6 font-semibold text-xs uppercase">
-            {navLinks.map((link) => (
-              <Link href={link.href}>{link.label}</Link>
+            {navLinks.map((link, idx) => (
+              <Link href={link.href} key={idx+link.label}>{link.label}</Link>
             ))}
           </div>
         )}
@@ -166,27 +166,21 @@ const Navbar = () => {
           <ThemeSwitcher defaultValue="system" onChange={handleThemeChange} value={typedTheme} />
           {authUser ? (
             <>
-              {/* <div className="relative hidden md:block">
-                <MessageCircle className="w-6 h-6 cursor-pointer text-primary hover:text-primary" />
-                <span className="absolute top-0 right-0 w-2 h-2 bg-secondary-700 rounded-full"></span>
-              </div>
-              <div className="relative hidden md:block">
-                <Bell className="w-6 h-6 cursor-pointer text-primary hover:text-primary" />
-                <span className="absolute top-0 right-0 w-2 h-2 bg-secondary-700 rounded-full"></span>
-              </div> */}
+
 
               <DropdownMenu>
                 <DropdownMenuTrigger className="flex items-center gap-2 focus:outline-none cursor-pointer">
                   <>
-                    <Avatar>
+                   <Avatar className="h-10 w-10 rounded-lg bg-white text-primary font-bebas">
                       <AvatarImage src={authUser.userInfo?.image} />
-                      <AvatarFallback className="bg-white text-primary font-bebas">
+                      {/* <AvatarFallback className="bg-white text-primary font-bebas"> */}
+                      <AvatarFallback className="rounded-lg uppercase">
                         {authUser.userRole?.[0].toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
-                    <p className="text-primary hidden md:block">
+                    {/* <p className="text-primary hidden md:block">
                       {authUser.userInfo?.name}
-                    </p>
+                    </p> */}
                   </>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-48">

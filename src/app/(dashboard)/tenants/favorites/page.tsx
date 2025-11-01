@@ -29,7 +29,7 @@ const Favorites = () => {
   );
 
   if (isLoading) return <Loading />;
-  if (error) return <div>Error loading favorites</div>;
+  if (error) return <div className="p-8 text-red-500 text-lg font-semibold">Error loading favorites</div>;
 
   return (
     <div className="dashboard-container">

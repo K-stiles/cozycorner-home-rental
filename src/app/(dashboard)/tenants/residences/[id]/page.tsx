@@ -1,6 +1,7 @@
 "use client";
 
 import Loading from "@/components/Loading";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -9,6 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { cn } from "@/lib/utils";
 import {
   useGetAuthUserQuery,
   useGetLeasesQuery,
@@ -16,8 +18,10 @@ import {
   useGetPropertyQuery,
 } from "@/state/api";
 import { Lease, Payment, Property } from "@/types/prismaTypes";
+import { IconEdit } from "@tabler/icons-react";
 import {
   ArrowDownToLineIcon,
+  ArrowLeft,
   Check,
   CreditCard,
   Download,
@@ -27,12 +31,13 @@ import {
   MapPin,
   User,
 } from "lucide-react";
+import Link from "next/link";
 import { useParams } from "next/navigation";
 import React from "react";
 
 const PaymentMethod = () => {
   return (
-    <div className="bg-white rounded-xl shadow-md overflow-hidden p-6 mt-10 md:mt-0 flex-1">
+    <div className="bg-white dark:bg-secondary-foreground rounded-xl shadow-md overflow-hidden p-6 mt-10 md:mt-0 flex-1">
       <h2 className="text-2xl font-bold mb-4">Payment method</h2>
       <p className="mb-4">Change how you pay for your plan.</p>
       <div className="border rounded-lg p-6">
@@ -64,10 +69,10 @@ const PaymentMethod = () => {
 
           <hr className="my-4" />
           <div className="flex justify-end">
-            <button className="bg-white border border-gray-300 text-gray-700 py-2 px-4 rounded-md flex items-center justify-center hover:bg-primary hover:text-primary">
-              <Edit className="w-5 h-5 mr-2" />
+            <Button>
+              <IconEdit className="w-5 h-5 mr-2" />
               <span>Edit</span>
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -83,14 +88,14 @@ const ResidenceCard = ({
   currentLease: Lease;
 }) => {
   return (
-    <div className="bg-white rounded-xl shadow-md overflow-hidden p-6 flex-1 flex flex-col justify-between">
+    <div className="bg-white dark:bg-secondary-foreground rounded-xl shadow-md overflow-hidden p-6 flex-1 flex flex-col justify-between">
       {/* Header */}
       <div className="flex gap-5">
         <div className="w-64 h-32 object-cover bg-slate-500 rounded-xl"></div>
 
         <div className="flex flex-col justify-between">
           <div>
-            <div className="bg-green-500 w-fit text-white px-4 py-1 rounded-full text-sm font-semibold">
+            <div className="bg-green-800 w-fit text-white px-4 py-1 rounded-full text-sm font-semibold">
               Active Leases
             </div>
 
@@ -137,14 +142,14 @@ const ResidenceCard = ({
       </div>
       {/* Buttons */}
       <div className="flex justify-end gap-2 w-full">
-        <button className="bg-white border border-gray-300 text-gray-700 py-2 px-4 rounded-md flex items-center justify-center hover:bg-primary hover:text-primary">
+        <Button className="h-10">
           <User className="w-5 h-5 mr-2" />
           Manager
-        </button>
-        <button className="bg-white border border-gray-300 text-gray-700 py-2 px-4 rounded-md flex items-center justify-center hover:bg-primary hover:text-primary">
+        </Button>
+        <Button variant={"secondary"} className="h-10">
           <Download className="w-5 h-5 mr-2" />
           Download Agreement
-        </button>
+        </Button>
       </div>
     </div>
   );
@@ -152,7 +157,7 @@ const ResidenceCard = ({
 
 const BillingHistory = ({ payments }: { payments: Payment[] }) => {
   return (
-    <div className="mt-8 bg-white rounded-xl shadow-md overflow-hidden p-6">
+    <div className="mt-8 bg-white dark:bg-secondary-foreground rounded-xl shadow-md overflow-hidden p-6">
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
@@ -162,10 +167,10 @@ const BillingHistory = ({ payments }: { payments: Payment[] }) => {
           </p>
         </div>
         <div>
-          <button className="bg-white border border-gray-300 text-gray-700 py-2 px-4 rounded-md flex items-center justify-center hover:bg-primary hover:text-primary">
+          <Button>
             <Download className="w-5 h-5 mr-2" />
             <span>Download All</span>
-          </button>
+          </Button>
         </div>
       </div>
       <hr className="mt-4 mb-1" />
@@ -212,10 +217,10 @@ const BillingHistory = ({ payments }: { payments: Payment[] }) => {
                 </TableCell>
                 <TableCell>${payment.amountPaid.toFixed(2)}</TableCell>
                 <TableCell>
-                  <button className="border border-gray-300 text-gray-700 py-2 px-4 rounded-md flex items-center justify-center font-semibold hover:bg-primary hover:text-primary">
+                  <Button variant={"secondary"}>
                     <ArrowDownToLineIcon className="w-4 h-4 mr-1" />
                     Download
-                  </button>
+                  </Button>
                 </TableCell>
               </TableRow>
             ))}
@@ -250,9 +255,16 @@ const Residence = () => {
   const currentLease = leases?.find(
     (lease) => lease.propertyId === property.id
   );
+  const gobackUrl =
+    authUser?.userRole === "Manager" ? "/managers/favorites" : "/tenants/favorites";
 
   return (
     <div className="dashboard-container">
+      <Link href={gobackUrl} className={cn("my-4", buttonVariants({variant: "secondary"}))} >
+        <ArrowLeft className="w-4 h-4 mr-2" />
+        Back to Favorites
+      </Link>
+
       <div className="w-full mx-auto">
         <div className="md:flex gap-10">
           {currentLease && (

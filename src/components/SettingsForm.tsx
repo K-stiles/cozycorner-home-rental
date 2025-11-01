@@ -4,7 +4,8 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Form } from "./ui/form";
 import { CustomFormField } from "./FormField";
-import { Button } from "./ui/button";
+import { Button, buttonVariants } from "./ui/button";
+import { cn } from "@/lib/utils";
 
 const SettingsForm = ({
   initialData,
@@ -39,7 +40,7 @@ const SettingsForm = ({
           Manage your account preferences and personal information
         </p>
       </div>
-      <div className="bg-white rounded-xl p-6">
+      <div className="bg-white dark:bg-secondary-foreground rounded-xl p-6 w-1/2">
         <Form {...form}>
           <form
             onSubmit={form.handleSubmit(handleSubmit)}
@@ -58,18 +59,17 @@ const SettingsForm = ({
               disabled={!editMode}
             />
 
-            <div className="pt-4 flex justify-between">
+            <div className="pt-4 flex justify-between transition-all duration-200 ease-in-out">
               <Button
                 type="button"
                 onClick={toggleEditMode}
-                className="bg-secondary-500 text-white hover:bg-secondary-600"
+                className={cn("w-full", editMode && buttonVariants({variant:"secondary"}), editMode && "w-1/2" )}
               >
                 {editMode ? "Cancel" : "Edit"}
               </Button>
               {editMode && (
                 <Button
                   type="submit"
-                  className="bg-primary text-white hover:bg-primary"
                 >
                   Save Changes
                 </Button>
