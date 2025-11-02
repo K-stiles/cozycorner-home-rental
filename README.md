@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🏡 CozyCorner Real Estate Application Features
 
-## Getting Started
+## Overview
+A scalable Next.js real estate application designed as a fully-featured, enterprise-grade apartment rental platform. Built with a Next.js frontend, Node.js backend, and deployed on AWS infrastructure (EC2 + managed services).
 
-First, run the development server:
+### Application Interface
+![CozyCorner Real Estate Application](cozycorner-real-estate.png)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## User Management & Authentication
+- **Role-based Access Control**: Two primary user roles - `Tenant` and `Manager`
+- **AWS Cognito Integration**: Secure authentication and user management; integrates with API Gateway for JWT-based authorization
+- **Multi-role Dashboard**: Dedicated interfaces for both tenants and property managers
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Property Search & Discovery
+- **Location-based Search**: Find properties by specific locations and neighborhoods
+- **Interactive Map View**: Visualize property locations with integrated mapping functionality
+- **Advanced Filtering System**:
+  - Price range (min-max)
+  - Number of bedrooms
+  - Property type
+  - Amenities
+  - Custom filter combinations
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tenant Experience Features
+- **Property Favorites**: Save and manage favorite properties
+- **Responsive Design**: Optimized for desktop, tablet, and mobile devices
+- **Real-time Updates**: Dynamic property availability and pricing
 
-## Learn More
+## Management Capabilities
+- **Property Management Dashboard**: Comprehensive tools for managers to list, edit, and manage properties
+- **Tenant Dashboard**: Streamlined interface for tenants to browse, save, and track applications
+- **Analytics & Reporting**: Insights into property performance and tenant engagement
 
-To learn more about Next.js, take a look at the following resources:
+## Technical Infrastructure
+- **AWS EC2 Deployment**: Application servers hosted on EC2 instance.
+- **API Gateway for Securing Requests**: All client-to-backend traffic routed through AWS API Gateway to enforce authentication/authorization (Cognito authorizers), request validation, rate limiting, and central logging.
+- **Relational Database (RDS)**: Primary datastore on Amazon RDS (PostgreSQL).
+- **S3 Object Store for Images**: Amazon S3 used for storing property images and assets. Leverage presigned URLs for secure uploads/downloads.
+- **Networking & Security**: Deployed within a VPC with public, and private subnets for RDS and backend services, security groups for application protection.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Architecture & Design
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### System Architecture
+![AWS Cloud Architecture](aws-cloud-architecture.jpg)
 
-## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Database Design
+![Entity Relationship Diagram](ERD_entity-relation-diagram.jpg)

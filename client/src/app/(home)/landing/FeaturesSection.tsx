@@ -4,6 +4,8 @@ import React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
+import { buttonVariants } from "@/components/ui/button";
 
 const containerVariants = {
   hidden: { opacity: 0, y: 50 },
@@ -61,7 +63,7 @@ const FeaturesSection = () => {
                   ][index]
                 }
                 linkText={["Explore", "Search", "Discover"][index]}
-                linkHref={["/explore", "/search", "/discover"][index]}
+                linkHref={["/search", "/search", "/search"][index]}
               />
             </motion.div>
           ))}
@@ -98,7 +100,7 @@ const FeatureCard = ({
     <p className="mb-4">{description}</p>
     <Link
       href={linkHref}
-      className="inline-block border border-gray-300 rounded px-4 py-2 hover:bg-gray-100"
+      className={cn(buttonVariants({ variant: "outline" }))}
       scroll={false}
     >
       {linkText}
